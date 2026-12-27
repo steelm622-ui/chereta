@@ -1,0 +1,10 @@
+/* Self-hosted fonts (SIL Open Font License): no request leaves the server. */
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:400;font-display:swap;src:url(/fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2) format('woff2');unicode-range:U+1200-139F,U+2D80-2DDE,U+AB01-AB2E}
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:600;font-display:swap;src:url(/fonts/noto-sans-ethiopic-ethiopic-600-normal.woff2) format('woff2');unicode-range:U+1200-139F,U+2D80-2DDE,U+AB01-AB2E}
+@font-face{font-family:'Noto Sans Ethiopic';font-weight:700;font-display:swap;src:url(/fonts/noto-sans-ethiopic-ethiopic-700-normal.woff2) format('woff2');unicode-range:U+1200-139F,U+2D80-2DDE,U+AB01-AB2E}
+@font-face{font-family:'Bricolage Grotesque';font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}

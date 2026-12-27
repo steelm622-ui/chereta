@@ -1,0 +1,27 @@
+.lnk-i{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(4,10,20,.45);z-index:35}
+@media (min-width:861px){.scrim{display:none}}
+.attn{border-left:4px solid var(--gold)}
+.todo{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.todo-i{display:flex;align-items:center;gap:10px;text-align:left;background:var(--gold-soft);color:var(--gold);border-radius:12px;padding:12px 14px;font-weight:600}
+.todo-i b{font:700 22px 'Bricolage Grotesque',Inter,sans-serif}.todo-i span{flex:1;color:var(--fg);font-weight:500}.todo-i i{font-style:normal;font-size:12.5px;text-decoration:underline}
+.kpi[style*="cursor"]:hover{border-color:var(--accent)}
+pre.cred{white-space:pre-wrap;margin:12px 0}
+details.more-opts{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details.more-opts summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.sf{margin-bottom:6px}.sf label{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.sf .rst{font-size:12px;font-weight:600}
+.unit{display:flex;align-items:center;gap:8px}.unit .inp{flex:1}.unit>span{color:var(--muted);font-size:13px;min-width:34px}
+.inp.bad{border-color:var(--bad)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--fg);font-weight:500;margin:6px 0}
+.savebar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 -6px 24px rgba(10,37,64,.12);color:var(--muted);font-size:14px}
+.savebar.show{border-color:var(--accent);color:var(--fg)}
+.tbar input[type=search]{flex:1;min-width:180px}
+.mbox form{margin:0}
+
+.attn.okp{border-left-color:var(--ok)}
+.two>*,.three>*,.cards>*{min-width:0}.tw{max-width:100%}
+@media (max-width:860px){.tw table:has(th:nth-child(6)){min-width:640px}.tw:not(:has(th:nth-child(6))) :is(th,td){padding-left:6px;padding-right:6px;overflow-wrap:break-word}.tw .tag{white-space:nowrap}.acts button{min-height:38px}}
+
+body{font-family:Inter,'Noto Sans Ethiopic',system-ui,sans-serif}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lang button{padding:7px 12px;font-weight:600;font-size:13px;color:var(--muted)}.lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+@media (max-width:860px){.mtop{flex-wrap:wrap}.mtop .lang button{padding:7px 9px;font-size:12px}}

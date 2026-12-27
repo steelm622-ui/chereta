@@ -1,0 +1,5 @@
+# Automatic HTTPS. Set DOMAIN in .env (for example chereta.example.gov.et); ports 80 and 443 must reach this machine.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:3000
+}

@@ -1,0 +1,23 @@
+.confirm{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.confirm button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+ol.hb{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+ol.hb li{display:flex;gap:10px;align-items:flex-start;opacity:.75}
+ol.hb li.now{opacity:1;font-weight:600}
+ol.hb li.done{opacity:.6}
+ol.hb li.wait{opacity:.9}
+.hbn{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid currentColor}
+ol.hb li.done .hbn{background:currentColor}
+ol.hb li.done .hbn>*{color:#fff}
+details.more-opts{margin:10px 0}
+details.more-opts summary{cursor:pointer;font-weight:600;padding:6px 0}
+.count .link,.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.hint{font-size:12px;opacity:.7;margin-top:4px}
+.err-msg{color:#b3261e;font-size:12px;margin-top:4px}
+
+.seeall{color:var(--accent);font-weight:600;font-size:14px}
+.nores{font-size:17px!important}
+details.notice{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}details.notice summary{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;color:var(--accent);list-style:none}details.notice .facts{margin-top:10px}details.notice .facts li{display:flex;justify-content:space-between;gap:14px}details.notice .facts b{overflow-wrap:anywhere}
+ol.hb li small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}ol.hb li{opacity:1}ol.hb li.done{color:var(--muted)}ol.hb li.done .hbn{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}ol.hb li.done .hbn>*{color:var(--accent-fg)}ol.hb li.now .hbn{border-color:var(--accent);color:var(--accent)}
+.howto{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 16px 16px}
+.hint{font-size:13px;opacity:1}.note2{font-size:13px}
+.fsmall a{color:var(--accent)}
