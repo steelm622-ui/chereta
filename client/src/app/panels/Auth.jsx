@@ -7,7 +7,7 @@ import { phoneDigits, phoneOk, phoneShow } from '../lib.js';
 
 export default function Auth({ mode: m0, note, after }) {
   const { tr, errMsg, load, closeSheet, toast, openLot } = useApp();
-  const [mode, setMode] = useState(m0), [f, setF] = useState({ name: '', phone: '', user: '', pass: '' }), [errs, setErrs] = useState({}), [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState(m0), [f, setF] = useState({ name: '', phone: '', user: '', pass: '' }), [errs, setErrs] = useState({}), [busy, setBusy] = useState(false), [needCode, setNeed] = useState(false), [code, setCode] = useState('');
   const [shake, trig] = useShake();
   const set = (k) => (e) => { setF({ ...f, [k]: k === 'phone' ? phoneShow(e.target.value) : e.target.value }); setErrs({ ...errs, [k]: '', form: '' }); };
   const fail = (k, msg) => { setErrs({ [k]: msg }); trig(); };
@@ -23,15 +23,17 @@ export default function Auth({ mode: m0, note, after }) {
     } else {
       if (!f.user.trim()) return fail('user', tr('err_user'));
       if (!f.pass) return fail('pass', tr('err_user'));
-      p = api.post('/api/login', { identifier: f.user.trim(), password: f.pass });
+      p = api.post('/api/login', { identifier: f.user.trim(), password: f.pass, code: needCode ? code.replace(/\s/g, '') : undefined });
     }
     setBusy(true);
     try {
-      const r = await p; const st = await load(); setBusy(false);
+      const r = await p;
+      if (r.user.role === 'branch' || r.user.role === 'admin') { window.location.href = r.user.role === 'admin' ? '/admin' : '/branch'; return; }
+      const st = await load(); setBusy(false);
       toast(tr('welcome') + ', ' + String(r.user.name || '').split(' ')[0]);
       const role = st && st.me ? st.me.role : r.user.role;
       if (role === 'branch') window.location.href = '/branch'; else if (role === 'admin') window.location.href = '/admin'; else if (after) openLot(after); else closeSheet();
-    } catch (e) { setBusy(false); fail('pass', errMsg(e)); }
+    } catch (e) { setBusy(false); if (e && e.code === 'need_code') { setNeed(true); setErrs({}); } else fail(needCode ? 'code' : 'pass', errMsg(e)); }
   };
   return (
     <PanelShell title={mode === 'reg' ? tr('a_reg') : tr('a_in')} onClose={closeSheet}>
@@ -49,6 +51,7 @@ export default function Auth({ mode: m0, note, after }) {
           <>
             <Field id="authUser" label={tr('username')} error={errs.user}><input className={'inp' + (errs.user && shake ? ' shake' : '')} id="authUser" autoComplete="username" inputMode="text" placeholder="09XX XXX XXX" autoCapitalize="none" maxLength={60} value={f.user} onChange={set('user')} /></Field>
             <Field id="authPass" label={tr('pass')} error={errs.pass}><input className={'inp' + (errs.pass && shake ? ' shake' : '')} id="authPass" type="password" autoComplete="current-password" maxLength={100} value={f.pass} onChange={set('pass')} /></Field>
+            {needCode ? <Field id="authCode" label={tr('code_lbl')} error={errs.code}><input className="inp" id="authCode" autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} /></Field> : null}
             <button className={'btn' + (busy ? ' busy' : '')} type="submit" disabled={busy}><Icon name="i-shield" /><span>{tr('go_in')}</span></button>
             
             <p className="note2"><button type="button" className="link" onClick={() => { setMode('reg'); setErrs({}); }}>{tr('no_account')}</button></p>
