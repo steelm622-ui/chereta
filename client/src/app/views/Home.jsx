@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useApp, useNow } from '../store.jsx';
 import { Icon, Seg } from '../ui.jsx';
-import { Card, FillCard } from './Cards.jsx';
+import { Card } from './Cards.jsx';
 import Msgs from './Msgs.jsx';
 import { CAT, CATS, H, DAY, dfmt, fmt, grp, logoURL } from '../lib.js';
 
@@ -78,7 +78,7 @@ export default function Home() {
     <>
       <Msgs />
       <Banner open={open} />
-      {nB ? <><div className="sec"><h2>{tr('orgs_t')}</h2><span>{nB}</span></div><OrgCards kind="branch" open={open}>{orgs.length < 4 ? <FillCard wide /> : null}</OrgCards></> : null}
+      {nB ? <><div className="sec"><h2>{tr('orgs_t')}</h2><span>{nB}</span></div><OrgCards kind="branch" open={open} /></> : null}
       {nP ? <><div className="sec"><h2>{tr('orgs_p')}</h2><span>{nP}</span></div><OrgCards kind="organization" open={open} /></> : null}
       <div className="sec"><h2>{tr('cats_t')}</h2></div>
       <div className="cats">

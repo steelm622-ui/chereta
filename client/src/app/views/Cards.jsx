@@ -34,8 +34,3 @@ export function Card({ lot: l, i, showBid }) {
   );
 }
 
-export function FillCard({ wide }) {
-  const { tr, settings } = useApp();
-  const steps = [tr('fc_1'), tr('fc_2', { p: settings.depositPercent }), tr('fc_3'), tr('fc_4')];
-  return <div className={'fillc' + (wide ? ' wide' : '')}><div className="fb"><h3>{tr('fc_t')}</h3><ol>{steps.map((x, i) => <li key={i}>{x}</li>)}</ol></div></div>;
-}

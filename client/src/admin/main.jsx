@@ -8,10 +8,10 @@ import { api, Provider, em, FormDialog, F } from './ui.jsx';
 import { Dashboard, Branches, Lots, Orders } from './pages1.jsx';
 import { T, getLang, setLang } from './i18n/index.js';
 import TwoFactor from './twofa.jsx';
-import { Rules, Warehouse } from './pages3.jsx';
+import { Warehouse } from './pages3.jsx';
 import { Entries, Bidders, Complaints, Posts, Staff, Settings, Audit } from './pages2.jsx';
 
-const NAV = [['dashboard', 'Dashboard', Dashboard], ['branches', 'Branches and organizations', Branches], ['warehouse', 'Warehouses', Warehouse], ['lots', 'Sales notices', Lots], ['orders', 'Winners and payments', Orders], ['entries', 'Bid registrations', Entries], ['bidders', 'Bidders', Bidders], ['complaints', 'Complaints', Complaints], ['posts', 'News and tenders', Posts], ['staff', 'Administrators', Staff], ['rules', 'Directive check', Rules], ['settings', 'Settings', Settings], ['audit', 'Activity log', Audit]];
+const NAV = [['dashboard', 'Dashboard', Dashboard], ['branches', 'Branches and organizations', Branches], ['warehouse', 'Warehouses', Warehouse], ['lots', 'Sales notices', Lots], ['orders', 'Winners and payments', Orders], ['entries', 'Bid registrations', Entries], ['bidders', 'Bidders', Bidders], ['complaints', 'Complaints', Complaints], ['posts', 'News and tenders', Posts], ['staff', 'Administrators', Staff], ['settings', 'Settings', Settings], ['audit', 'Activity log', Audit]];
 const tabFromHash = () => { const t = location.hash.slice(1); return NAV.some((n) => n[0] === t) ? t : 'dashboard'; };
 
 const Lang = ({ change }) => <div className="lang" role="group" aria-label="Language">{[['am', 'አማርኛ'], ['en', 'English']].map(([k, l]) => <button key={k} type="button" aria-pressed={getLang() === k} onClick={() => { setLang(k); change(k); }}>{l}</button>)}</div>;
@@ -26,7 +26,7 @@ function Login({ note, onDone, change }) {
   };
   return (
     <div className="loginwrap"><form className="logincard" onSubmit={submit}>
-      <div className="lbrand"><span className="logo">C</span><div><b>Chereta Admin</b><small>Ethiopian Customs Commission</small></div><span style={{ flex: 1 }} /><Lang change={change} /></div>
+      <div className="lbrand"><span className="logochip"><img src="/logo.png" alt="Chereta" /></span><div><b>Admin</b><small>Ethiopian Customs Commission</small></div><span style={{ flex: 1 }} /><Lang change={change} /></div>
       <label htmlFor="lu">Username</label><input id="lu" className="inp" autoFocus autoComplete="username" autoCapitalize="none" value={u} onChange={(e) => setU(e.target.value)} />
       <label htmlFor="lp">Password</label><input id="lp" className="inp" type="password" autoComplete="current-password" value={p} onChange={(e) => setP(e.target.value)} />
       {needCode ? <><label htmlFor="lc">Code from your authenticator app</label><input id="lc" className="inp" autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} /></> : null}
@@ -64,7 +64,7 @@ function Shell({ me, onLogout, refreshMe, change }) {
     <Provider value={ctx}>
       <div id="app">
         <aside className={'side' + (side ? ' open' : '')}>
-          <div className="lbrand"><span className="logo">C</span><div><b>Chereta</b><small>Commission admin</small></div></div>
+          <div className="lbrand"><span className="logochip"><img src="/logo.png" alt="Chereta" /></span><div><small>Commission admin</small></div></div>
           <nav>{NAV.map(([k, l]) => <button key={k} aria-current={k === tab ? 'page' : undefined} onClick={() => go(k)}>{l}</button>)}<Ink /></nav>
           <div className="who"><b>{me.name} ({me.username})</b><button className="lnk" onClick={() => setDlg(pw(false))}>Change password</button><button className="lnk" onClick={() => setDlg(<TwoFactor enabled={!!me.totp} onCancel={close} onDone={(m) => { close(); toast(m); refreshMe(); }} />)}>Two-step sign-in</button><button className="lnk" onClick={() => api.post('/api/logout').finally(onLogout)}>Sign out</button><a className="lnk" href="/" target="_blank" rel="noreferrer">Open public site</a></div>
         </aside>

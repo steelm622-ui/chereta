@@ -21,3 +21,9 @@ ol.hb li small{display:block;font-weight:400;font-size:13px;color:var(--muted);m
 .howto{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 16px 16px}
 .hint{font-size:13px;opacity:1}.note2{font-size:13px}
 .fsmall a{color:var(--accent)}
+
+/* Chereta logo */
+.brand{gap:0}
+.brand .logochip{display:flex;align-items:center;background:#fff;border-radius:12px;padding:3px 8px;flex:none}
+.brand .logochip img{display:block;height:44px;width:auto;max-width:150px;border-radius:0!important;object-fit:contain!important}
+@media (min-width:900px){.brand .logochip img{height:52px;max-width:180px}}

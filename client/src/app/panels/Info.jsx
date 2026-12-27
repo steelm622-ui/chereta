@@ -24,24 +24,21 @@ function Body({ k }) {
     ? ['ጨረታ የሚያስገድድ ቃል ነው።', `አሸናፊዎች በቅርንጫፍ ሥራ አስኪያጅ ከጸደቁ በኋላ በ${s.paymentDays} የሥራ ቀናት ውስጥ ይከፍላሉ (በበቂ ምክንያት ሥራ አስኪያጁ አንድ ጊዜ ${s.extendDays} የሥራ ቀናት ሊጨምር ይችላል)።`, `የተከፈለበት ዕቃ በጊዜው ካልተወሰደ የመጋዘን ኪራይ ይከፈላል፤ ከ${s.pickupDays} የሥራ ቀናት በኋላ የተከፈለው ገንዘብ ለመንግሥት ገቢ ይሆናል።`, 'ያልተከፈለ አሸናፊ ጨረታ ማስከበሪያውን ያስወርሳል፤ በአንድ ቅርንጫፍ በአንድ በጀት ዓመት ሁለት ጊዜ ከተደገመ ለአንድ ዓመት በሁሉም ቅርንጫፍ ይታገዳሉ።', `ቅሬታ የአሸናፊው ማስታወቂያ ከወጣ በኋላ በ${s.complaintDays} የሥራ ቀናት ውስጥ ይቀበላል።`, 'ዕቃዎች እንደሚታዩት ይሸጣሉ።', 'ዕቃው ከመጋዘን ከመውጣቱ በፊት አስመጪው የጉምሩክ ሥነ ሥርዓት ከፈጸመ ሽያጩ ተሰርዞ የተከፈለው ገንዘብ በሙሉ ይመለሳል።']
     : ['A bid is a binding offer.', `Winners must be approved by the branch manager, then pay within ${s.paymentDays} working days and collect the goods. The manager can add ${s.extendDays} working days once, for a good reason.`, `Paid goods left in the warehouse cost storage rent. After ${s.pickupDays} more working days the money paid goes to the state.`, 'An unpaid winning bid forfeits the bid security, and two such failures at one branch in a budget year ban you from all branches for one year.', `Complaints are accepted within ${s.complaintDays} working days after the winner notice.`, 'Lots are sold as seen.', 'If the importer completes customs clearance before the goods leave the warehouse, the sale is cancelled and all money is returned.']} />;
   if (k === 'privacy') {
-    const who = [s.brandName || 'Chereta', s.supportPhone, s.supportEmail, s.supportAddress].filter(Boolean).join(' · ');
     return <><Bullets icon="i-shield" items={am ? [
-      'ማን ይጠብቃል፦ ' + who + '። ስለ መረጃዎ ጥያቄ ካለ በዚህ አድራሻ ያነጋግሩን።',
       'የምንሰበስበው፦ ስም፣ ስልክ ቁጥር፣ የይለፍ ቃል (በማመስጠር ብቻ)፣ የግብር ከፋይ ቁጥር (ቲን) እና የንግድ ፈቃድ ቁጥር (ሲያስፈልግ)፣ የጨረታ ዋጋዎች፣ የክፍያ ደረሰኝ እና የባንክ ማስከበሪያ ቁጥሮች፣ ቅሬታዎች፣ እና የመግቢያ ጊዜ።',
       'ለምን፦ እርስዎን ለመለየት፣ ጨረታውን ለማካሄድ፣ ክፍያና የዕቃ ርክክብን ለማረጋገጥ፣ እና በመመሪያው መሠረት ሽያጩን ለመመዝገብ ብቻ። ለማስታወቂያ አንጠቀምበትም፤ አንሸጥም።',
       'የታሸገ ዋጋ ከመክፈቻው በፊት ለማንም አይታይም። ከተከፈተ በኋላ ስምዎና ዋጋዎ ለተሳተፉት ተጫራቾች ይታያል፤ አሸናፊውም ይፋ ይደረጋል።',
       'ማን ያያል፦ ሲስተሙን የሚያስተዳድሩ የኮሚሽኑ ሠራተኞች እና እርስዎ የተወዳደሩበትን ዕቃ የሚሸጠው ቅርንጫፍ ብቻ።',
       'ለምን ያህል ጊዜ፦ የሽያጭ መዝገቦች በሕግ ለሚጠበቀው ጊዜ ይቆያሉ። ያለ ሽያጭ ተሳትፎ ያለ መለያ በጥያቄዎ ይሰረዛል።',
-      'መብቶችዎ፦ በመለያዎ ገጽ ላይ "ውሂቤን አውርድ" በመጫን የያዝነውን ሁሉ ማግኘት ይችላሉ። ማስተካከል ወይም ማስሰረዝ ከፈለጉ ከላይ ባለው አድራሻ ይጠይቁ።',
+      'መብቶችዎ፦ በመለያዎ ገጽ ላይ "ውሂቤን አውርድ" በመጫን የያዝነውን ሁሉ ማግኘት ይችላሉ። ማስተካከል ወይም ማስሰረዝ ከፈለጉ የኮሚሽኑን ቢሮ ይጠይቁ።',
       'ደኅንነት፦ ግንኙነቱ የተመሰጠረ ነው፤ ሠራተኞች ባለ ሁለት ደረጃ መግቢያ ይጠቀማሉ፤ ሁሉም ተግባር በመዝገብ ይያዛል።'
     ] : [
-      'Who is responsible: ' + who + '. Contact us at these details about your data.',
       'What we keep: name, phone number, password (stored only in scrambled form), tax number (TIN) and trade licence number when a sale needs them, bids, payment receipt and bank security numbers, complaints, and sign-in times.',
       'Why: to identify you, run the auction, check payment and collection, and record the sale as the directive requires. We do not use it for advertising and we do not sell it.',
       'Nobody sees a sealed offer before the opening. After it, your name and offer are shown to the bidders who took part, and the winner is announced publicly.',
       'Who can see it: Commission staff who run the system, and the branch that sells a lot you took part in.',
       'How long: sale records are kept for as long as the law requires. An account with no sale activity is deleted when you ask.',
-      'Your rights: press "Download my data" on your account page to get everything we hold. To correct or delete your data, ask us at the details above.',
+      'Your rights: press "Download my data" on your account page to get everything we hold. To correct or delete your data, ask the Commission office.',
       'Security: the connection is encrypted, staff sign in with two steps, and every action is logged.'
     ]} /></>;
   }

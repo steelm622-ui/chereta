@@ -25,3 +25,9 @@ details.more-opts summary{cursor:pointer;font-weight:600;color:var(--accent);pad
 body{font-family:Inter,'Noto Sans Ethiopic',system-ui,sans-serif}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lang button{padding:7px 12px;font-weight:600;font-size:13px;color:var(--muted)}.lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
 @media (max-width:860px){.mtop{flex-wrap:wrap}.mtop .lang button{padding:7px 9px;font-size:12px}}
+
+/* Chereta logo */
+.logochip{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:4px 10px;flex:none}
+.logochip img{display:block;height:56px;width:auto;max-width:170px;object-fit:contain}
+.side .lbrand{flex-direction:column;align-items:flex-start;gap:8px}
+.side .lbrand small{margin:0}

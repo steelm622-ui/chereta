@@ -47,7 +47,7 @@ export default function Auth({ mode: m0, note, after }) {
           </>
         ) : (
           <>
-            <Field id="authUser" label={tr('username')} error={errs.user}><input className={'inp' + (errs.user && shake ? ' shake' : '')} id="authUser" autoComplete="username" autoCapitalize="none" maxLength={60} value={f.user} onChange={set('user')} /></Field>
+            <Field id="authUser" label={tr('username')} error={errs.user}><input className={'inp' + (errs.user && shake ? ' shake' : '')} id="authUser" autoComplete="username" inputMode="text" placeholder="09XX XXX XXX" autoCapitalize="none" maxLength={60} value={f.user} onChange={set('user')} /></Field>
             <Field id="authPass" label={tr('pass')} error={errs.pass}><input className={'inp' + (errs.pass && shake ? ' shake' : '')} id="authPass" type="password" autoComplete="current-password" maxLength={100} value={f.pass} onChange={set('pass')} /></Field>
             <button className={'btn' + (busy ? ' busy' : '')} type="submit" disabled={busy}><Icon name="i-shield" /><span>{tr('go_in')}</span></button>
             

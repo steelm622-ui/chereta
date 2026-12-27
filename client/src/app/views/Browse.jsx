@@ -1,6 +1,6 @@
 import { useApp, useNow } from '../store.jsx';
 import { Icon, Seg } from '../ui.jsx';
-import { Card, FillCard } from './Cards.jsx';
+import { Card } from './Cards.jsx';
 import { BranchBox } from '../shared.jsx';
 import Msgs from './Msgs.jsx';
 import { grp } from '../lib.js';
@@ -36,7 +36,7 @@ export function Browse() {
       {org !== 'all' && orgMap[org] ? <div className="bkcard"><BranchBox org={orgMap[org]} /></div> : null}
       <div className="count" id="count">{a.length} {tr('lots')}{clear ? <> · <button type="button" className="link" onClick={() => patchView({ org: 'all', cat: 'all', mode: 'all', q: '' })}>{tr('clear_filters')}</button></> : null}</div>
       <div className="list" id="list">
-        {a.length ? <>{a.map((l, i) => <Card key={l.id} lot={l} i={i} />)}{a.length < 3 ? <FillCard wide={a.length === 1} /> : null}</> : <div className="empty"><p>{tr('none')}</p></div>}
+        {a.length ? a.map((l, i) => <Card key={l.id} lot={l} i={i} />) : <div className="empty"><p>{tr('none')}</p></div>}
       </div>
     </>
   );

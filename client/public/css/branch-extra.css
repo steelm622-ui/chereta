@@ -1,0 +1,6 @@
+
+/* Chereta logo */
+.logochip{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:4px 10px;flex:none}
+.logochip img{display:block;height:56px;width:auto;max-width:170px;object-fit:contain}
+.side .lbrand{flex-direction:column;align-items:flex-start;gap:8px}
+.side .lbrand small{margin:0}

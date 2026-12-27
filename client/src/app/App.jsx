@@ -24,10 +24,7 @@ function Header() {
   return (
     <header className="top">
       <div className="brand">
-        {settings.logo ? <img alt="" src={logoURL('site', settings.logo)} style={{ width: 38, height: 38, objectFit: 'cover', flex: 'none', borderRadius: '50%' }} /> : (
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--accent)" /><path d="M9 31V19a11 11 0 0 1 22 0v12" fill="none" stroke="var(--cc)" strokeWidth="3.5" strokeLinecap="round" /><path d="M15 31V21a5 5 0 0 1 10 0v10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></svg>
-        )}
-        <div><b>{settings.brandName}</b><small>{tr('brand_sub')}</small></div>
+        <span className="logochip"><img alt={settings.brandName} src={settings.logo ? logoURL('site', settings.logo) : '/logo.png'} /></span>
       </div>
       <nav className="dnav" id="dnav" aria-label="Site">
         <button type="button" aria-current={view.tab === 'home' ? 'page' : 'false'} onClick={() => goTab('home')}>{tr('t_home')}</button>
