@@ -22,7 +22,8 @@ export default function Sell({ id }) {
   const pr = preview(x.basis, round, f), live = pr.live || x.mode === 'live', raise = x.step || tidyStep(pr.price);
   const first = repeat ? w.calendar.again : w.calendar.first, enforce = s.enforceNotice && !x.special, minDays = repeat ? s.noticeRepeat : s.noticeFirst;
   const days = useMemo(() => (x.special ? [w.now, ...w.calendar.days].filter((d, i) => i < 15) : w.calendar.days.filter((d) => !enforce || d >= first)), [w, x.special, enforce, first]);
-  const openDay = days.includes(Number(x.openDay)) ? Number(x.openDay) : (days[0] || first), midnight = Math.floor((openDay + 3 * 3600000) / 86400000) * 86400000 - 3 * 3600000, openAt = midnight + Number(x.hour) * 3600000;
+  const dk = (ms) => Math.floor((ms + 3 * 3600000) / 86400000), ymd = (ms) => new Date(ms + 3 * 3600000).toISOString().slice(0, 10);
+  const dateStr = x.date || ymd(days[0] || first), timeStr = x.time || '10:00', openAt = Date.parse(dateStr + 'T' + timeStr + ':00+03:00') || 0;
   const names = [t('Goods', 'ዕቃው'), t('Price', 'ዋጋ'), t('Sale', 'ሽያጭ'), t('Check', 'ማረጋገጫ')];
   const next = () => {
     const e = {};
@@ -30,6 +31,14 @@ export default function Sell({ id }) {
     if (step <= 1 && customs && f.src === 'seized' && !f.ref.trim()) e.ref = t('Enter the final confiscation decision number.', 'የመጨረሻ የውርስ ውሳኔ ቁጥር ያስገቡ።');
     if (step === 1 && !pr.none && !(pr.price > 0)) e.price = t('Fill in the amounts to get the starting price.', 'የመነሻ ዋጋው እንዲሰላ መጠኖቹን ይሙሉ።');
     if (step === 2) { if (customs && !x.view.trim()) e.view = t('Say when and where bidders can see the goods.', 'ዕቃው የሚታይበትን ቀን፣ ሰዓትና ቦታ ያስገቡ።'); if (x.special && !x.reason) e.reason = t('Choose a reason.', 'ምክንያት ይምረጡ።'); if (x.special && pr.price > s.specialMax) e.reason = t('The price is above the special sale limit of ', 'ዋጋው ከልዩ ሽያጭ ጣሪያ ይበልጣል፦ ') + money(s.specialMax); }
+    if (step === 2) {
+      if (!x.date && !days.length && !first) e.open = t('Choose the date.', 'ቀኑን ይምረጡ።');
+      else if (!openAt) e.open = t('Choose the date and time.', 'ቀኑንና ሰዓቱን ይምረጡ።');
+      else if (openAt < w.now + 3600000) e.open = t('Choose a time at least one hour from now.', 'ከአሁን ቢያንስ ከአንድ ሰዓት በኋላ ያለ ሰዓት ይምረጡ።');
+      else if (openAt > w.now + 90 * 86400000) e.open = t('The date can be at most 90 days from today.', 'ቀኑ ከዛሬ ቢበዛ 90 ቀን ሊሆን ይችላል።');
+      else if (enforce && dk(openAt) < dk(first)) e.open = t(`With the ${minDays}-day notice rule, the earliest date is ${day(first, true)}.`, `በ${minDays} ቀን የማስታወቂያ ደንብ መሠረት ቀደም ብሎ የሚሆነው ቀን ${day(first, true)} ነው።`);
+      else if (enforce && days.length && dk(openAt) <= dk(days[days.length - 1]) && !days.some((d) => dk(d) === dk(openAt))) e.open = t('This must be a working day. Weekends and holidays are not allowed.', 'የሥራ ቀን መሆን አለበት። ቅዳሜ፣ እሑድና በዓላት አይፈቀዱም።');
+    }
     if (Object.keys(e).length) { setErrs(e); setErr(t('Something is missing. Check the red text.', 'ያልተሞላ አለ። በቀይ የተጻፈውን ይመልከቱ።')); return; }
     setErr(''); setStep(step + 1); window.scrollTo(0, 0);
   };
@@ -48,7 +57,7 @@ export default function Sell({ id }) {
     <div className="panel form">
       <ol className="steps">{names.map((n, i) => <li key={n} className={i === step ? 'on' : i < step ? 'ok' : ''}>{i + 1}. <span>{n}</span></li>)}</ol>
       {g0 && step < 3 ? <div className="warnb ok"><b>{f.title}</b> · {g0.no}{repeat ? ' · ' + t('sale number ', 'የሽያጭ ዙር ') + round : ''}</div> : null}
-      {step === 0 ? <GoodsFields f={f} set={set} errs={errs} /> : null}
+      {step === 0 ? <GoodsFields f={f} set={set} errs={errs} forSale /> : null}
       {step === 1 ? (
         <>
           <p style={{ marginTop: 0 }}>{t('Which goods are these? The starting price is then calculated the way the directive says.', 'ዕቃው የትኛው ነው? የመነሻ ዋጋው በመመሪያው መሠረት ይሰላል።')}</p>
@@ -76,8 +85,8 @@ export default function Sell({ id }) {
           <Opt on={live} onClick={() => sx({ mode: 'live' })} title={t('Live auction', 'ሐራጅ ጨረታ')} text={t('Everyone sees the price rise. At least two bidders are needed.', 'ሁሉም ዋጋው ሲጨምር ያያል። ቢያንስ ሁለት ተጫራቾች ያስፈልጋሉ።')} />
           {live ? <Cash id="stp" label={t('Smallest raise (ETB)', 'ዝቅተኛ ጭማሪ (ብር)')} hint={t('Suggested: ', 'የሚመከር፦ ') + money(tidyStep(pr.price) || 1000)} v={x.step} set={(v) => sx({ step: v })} /> : null}
           <div className="g2">
-            <Sel id="opd" label={live ? t('Auction ends on', 'ሐራጁ የሚጠናቀቅበት ቀን') : t('Tender opens on', 'ጨረታው የሚከፈትበት ቀን')} hint={x.special ? t('A special sale needs no minimum notice.', 'ልዩ ሽያጭ ዝቅተኛ የማስታወቂያ ጊዜ አያስፈልገውም።') : enforce ? t(`The notice must be out for ${minDays} working days first. Weekends and holidays are skipped.`, `ማስታወቂያው መጀመሪያ ለ${minDays} የሥራ ቀናት ይቆያል። ቅዳሜ፣ እሑድና በዓላት አይቆጠሩም።`) : ''} v={String(openDay)} set={(v) => sx({ openDay: v })} options={days.map((d) => [String(d), day(d, true)])} />
-            <Sel id="oph" label={t('Time', 'ሰዓት')} v={x.hour} set={(v) => sx({ hour: v })} options={[9, 10, 11, 12, 14, 15, 16, 17].map((h) => [String(h), lang === 'am' ? (h < 12 ? 'ከጠዋቱ ' : 'ከቀኑ ') + (((h + 5) % 12) + 1) + ':00 (' + h + ':00)' : h + ':00'])} />
+            <Fd id="opd" label={live ? t('Auction ends on', 'ሐራጁ የሚጠናቀቅበት ቀን') : t('Tender opens on', 'ጨረታው የሚከፈትበት ቀን')} err={errs.open} hint={x.special ? t('A special sale needs no minimum notice.', 'ልዩ ሽያጭ ዝቅተኛ የማስታወቂያ ጊዜ አያስፈልገውም።') : enforce ? t(`The notice must be out for ${minDays} working days first. Weekends and holidays are skipped.`, `ማስታወቂያው መጀመሪያ ለ${minDays} የሥራ ቀናት ይቆያል። ቅዳሜ፣ እሑድና በዓላት አይቆጠሩም።`) : ''}><input className={'inp' + (errs.open ? ' bad' : '')} id="opd" type="date" value={dateStr} min={ymd(w.now)} onChange={(e) => sx({ date: e.target.value })} /></Fd>
+            <Fd id="oph" label={t('Time', 'ሰዓት')}><input className="inp" id="oph" type="time" value={timeStr} onChange={(e) => sx({ time: e.target.value })} /></Fd>
           </div>
           <Txt id="vw" max={200} label={t('When and where can people see the goods?', 'ዕቃው የሚታይበት ቀን፣ ሰዓትና ቦታ')} err={errs.view} ph={t('e.g. Mon to Fri 8:30 to 11:30, Kality warehouse 2', 'ለምሳሌ፦ ከሰኞ እስከ ዓርብ ከ2:30 እስከ 5:30፣ ቃሊቲ መጋዘን 2')} v={x.view} set={(v) => sx({ view: v })} />
           <Txt id="pl" max={160} label={t('Place of the opening', 'ጨረታው የሚከፈትበት ቦታ')} v={x.place} set={(v) => sx({ place: v })} />

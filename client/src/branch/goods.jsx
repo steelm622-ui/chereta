@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useB, api, G, money, Fd, Txt, Cash, Sel, Kv, Tag, Empty, Dialog, Ask, Ico, errText, hit } from './ui.jsx';
 import { noteText } from '../shared/notes.js';
 import { GateDoc, ReceiptDoc, goodsRows } from './docs.jsx';
+const NOT_AUCTIONED = { precious: ['sent to National Bank', 'ወደ ብሔራዊ ባንክ'], currency: ['sent to National Bank', 'ወደ ብሔራዊ ባንክ'], heritage: ['sent to heritage authority', 'ወደ ቅርስ ባለሥልጣን'] };
 
 export const blank = { grp: '', title: '', desc: '', src: 'seized', ref: '', ownerName: '', ownerTin: '', qty: '1', unit: 'pcs', condition: '', spec: {}, handling: 'normal', expires: '', warehouse: '', shelf: '', nbeRef: '', receivedFrom: '', cif: 0, dutytax: 0, fob: 0, market: 0 };
 export const fromGoods = (g) => ({ ...blank, ...g, qty: String(g.qty), expires: g.expiresAt ? new Date(g.expiresAt).toISOString().slice(0, 10) : '' });
@@ -13,11 +14,11 @@ export function checkGoods(f, t) {
 }
 export const opts = (m, lang) => Object.keys(m).map((k) => [k, m[k][lang === 'am' ? 1 : 0]]);
 
-export function GoodsFields({ f, set, errs, place }) {
+export function GoodsFields({ f, set, errs, place, forSale }) {
   const { t, lang } = useB(), am = lang === 'am';
   return (
     <>
-      <Sel id="gGrp" label={t('Kind of goods', 'የዕቃው ዓይነት')} err={errs.grp} v={f.grp} set={(v) => set({ grp: v, handling: v === 'livestock' ? 'livestock' : f.handling })} options={[['', t('Choose', 'ይምረጡ')], ...G.GROUPS.map((g) => [g[0], (/^\d/.test(g[0]) ? g[0] + '  ' : '') + g[am ? 2 : 1]])]} />
+      <Sel id="gGrp" label={t('Kind of goods', 'የዕቃው ዓይነት')} err={errs.grp} v={f.grp} set={(v) => set({ grp: v, handling: v === 'livestock' ? 'livestock' : f.handling })} options={[['', t('Choose', 'ይምረጡ')], ...G.GROUPS.filter((g) => !(forSale && NOT_AUCTIONED[g[0]])).map((g) => [g[0], g[am ? 2 : 1] + (NOT_AUCTIONED[g[0]] ? (am ? ' (አይሸጥም — ' + NOT_AUCTIONED[g[0]][1] + ')' : ' (not auctioned — ' + NOT_AUCTIONED[g[0]][0] + ')') : '')])]} />
       <Txt id="gTitle" label={t('Name of the goods', 'የዕቃው ስም')} err={errs.title} v={f.title} set={(v) => set({ title: v })} ph={t('e.g. Toyota Hilux 2016', 'ለምሳሌ፦ ቶዮታ ሃይሉክስ 2016')} />
       <div className="g3">
         <Txt id="gQty" label={t('Quantity', 'ብዛት')} err={errs.qty} mode="decimal" v={f.qty} set={(v) => set({ qty: v.replace(/[^\d.]/g, '') })} />
