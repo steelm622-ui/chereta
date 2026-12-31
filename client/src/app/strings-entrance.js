@@ -1,0 +1,33 @@
+// Strings for the entrance (first screen). Amharic here should be reviewed by a native speaker.
+export default {
+  en: {
+    ent_nav: 'Auctions', ent_tag: 'Ethiopian Customs Commission', ent_lead: 'Bid on customs',
+    ent_words: 'vehicles.|electronics.|textiles.|spare parts.|home items.',
+    ent_sub: 'Open, fair auctions and sealed tenders from customs branches across Ethiopia. Every step on record.',
+    ent_go: 'Enter the auctions', ent_t1: 'Sealed offers', ent_t2: 'Public winners', ent_t3: 'Tracked payments',
+    ent_win: 'Live auction', ent_sample: 'sample', ent_live: 'LIVE', ent_lot: 'Sample lot', ent_lot_s: 'Customs branch · closing soon',
+    ent_bidder: 'Bidder', ent_etb: 'ETB', ent_won: 'Winner announced', ent_sealed: 'Sealed tender', ent_note: 'Illustration only. Sample lot and prices.',
+    ent_cats: 'Textiles and clothing|Electronics and appliances|Vehicles|Vehicle spare parts|Construction tools and metal|Home and office items|Cosmetics and cleaning|Wood and wood products|Medical items',
+    ent_k: 'Built for trust', ent_h2: 'Two ways to buy. One set of fair rules.',
+    ent_c1: 'Sealed tender', ent_c1p: 'Offers stay secret until the opening time. Nobody sees another bid. The highest offer wins.',
+    ent_c2: 'Live auction', ent_c2p: 'Watch the price rise in real time and raise your offer before the clock runs out.',
+    ent_c3: 'Fair by design', ent_c3p: 'Rules follow the customs directive. Winners are announced publicly and payments are tracked.',
+    ent_ready: 'Ready to bid?', ent_create: 'Create a free account', ent_browse: 'Browse live auctions', ent_foot: 'Customs auction platform · Bid • Buy • Trade',
+    ent_lang: 'አማ', ent_skip: 'Skip to the site',
+  },
+  am: {
+    ent_nav: 'ጨረታዎች', ent_tag: 'የኢትዮጵያ ጉምሩክ ኮሚሽን', ent_lead: 'የጉምሩክ',
+    ent_words: 'ተሽከርካሪዎች|ኤሌክትሮኒክስ|አልባሳት|የተሽከርካሪ መለዋወጫ|የቤት ዕቃዎች',
+    ent_sub: 'በመላው ኢትዮጵያ ከሚገኙ የጉምሩክ ቅርንጫፎች ግልጽና ፍትሐዊ ጨረታዎች። እያንዳንዱ ደረጃ በመዝገብ ይያዛል።',
+    ent_go: 'ወደ ጨረታዎቹ ግቡ', ent_t1: 'የታሸገ ጨረታ', ent_t2: 'በይፋ የሚታወጅ አሸናፊ', ent_t3: 'የተመዘገበ ክፍያ',
+    ent_win: 'ቀጥታ ጨረታ', ent_sample: 'ናሙና', ent_live: 'ቀጥታ', ent_lot: 'የናሙና ዕቃ', ent_lot_s: 'የጉምሩክ ቅርንጫፍ · በቅርቡ ይዘጋል',
+    ent_bidder: 'ተጫራች', ent_etb: 'ብር', ent_won: 'አሸናፊ ታውጇል', ent_sealed: 'የታሸገ ጨረታ', ent_note: 'ማሳያ ብቻ። ናሙና ዕቃና ዋጋ።',
+    ent_cats: 'አልባሳትና ጨርቃ ጨርቅ|ኤሌክትሮኒክስና የቤት መገልገያ|ተሽከርካሪዎች|የተሽከርካሪ መለዋወጫ|የግንባታ መሣሪያና ብረታ ብረት|የቤትና የቢሮ ዕቃዎች|ኮስሞቲክስና የጽዳት ዕቃ|እንጨትና የእንጨት ውጤቶች|የሕክምና ዕቃዎች',
+    ent_k: 'ለመተማመን የተሠራ', ent_h2: 'ሁለት የግዢ መንገዶች። አንድ ፍትሐዊ ሕግ።',
+    ent_c1: 'የታሸገ ጨረታ', ent_c1p: 'ዋጋዎች እስከ መክፈቻ ሰዓት ድረስ ሚስጥር ናቸው። የሌላውን ዋጋ ማንም አያይም። ከፍተኛው ዋጋ ያሸንፋል።',
+    ent_c2: 'ቀጥታ ጨረታ', ent_c2p: 'ዋጋው ሲጨምር በቀጥታ ይመልከቱ፤ ሰዓቱ ሳያልቅ ዋጋዎን ያሳድጉ።',
+    ent_c3: 'በንድፉ ፍትሐዊ', ent_c3p: 'ሕጉ የጉምሩክ መመሪያን ይከተላል። አሸናፊዎች በይፋ ይታወጃሉ፤ ክፍያዎችም ይመዘገባሉ።',
+    ent_ready: 'ለመጫረት ዝግጁ ነዎት?', ent_create: 'ነፃ መለያ ይፍጠሩ', ent_browse: 'ቀጥታ ጨረታዎችን ይመልከቱ', ent_foot: 'የጉምሩክ ጨረታ መድረክ · ጫረታ • ግዢ • ንግድ',
+    ent_lang: 'EN', ent_skip: 'ወደ ድረ ገጹ ይለፉ',
+  },
+};

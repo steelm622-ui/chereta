@@ -9,7 +9,7 @@ export const fromGoods = (g) => ({ ...blank, ...g, qty: String(g.qty), expires: 
 export const toBody = (f) => ({ ...f, expiresAt: f.expires ? Date.parse(f.expires + 'T12:00:00Z') : 0 });
 export function checkGoods(f, t) {
   const e = {};
-  if (!f.grp) e.grp = t('Choose the kind of goods.', 'የዕቃውን ዓይነት ይምረጡ።'); if (f.title.trim().length < 3) e.title = t('Write a short name.', 'አጭር ስም ይጻፉ።'); if (!(Number(f.qty) > 0)) e.qty = t('Enter the quantity.', 'ብዛት ያስገቡ።'); if (!f.condition) e.condition = t('Choose the condition.', 'ይዞታውን ይምረጡ።'); if (f.ownerTin && !/^\d{10}$/.test(f.ownerTin)) e.ownerTin = t('A TIN has 10 digits.', '10 አሃዝ መሆን አለበት።');
+  if (!f.grp) e.grp = t('Choose the kind of goods.', 'የዕቃውን ዓይነት ይምረጡ።'); if (f.title.trim().length < 2) e.title = t('Write the name of the goods (at least 2 letters).', 'የዕቃውን ስም ይጻፉ (ቢያንስ 2 ፊደል)።'); if (!(Number(f.qty) > 0)) e.qty = t('Enter the quantity.', 'ብዛት ያስገቡ።'); if (!f.condition) e.condition = t('Choose the condition.', 'ይዞታውን ይምረጡ።'); if (f.ownerTin && !/^\d{10}$/.test(f.ownerTin)) e.ownerTin = t('A TIN has 10 digits.', '10 አሃዝ መሆን አለበት።');
   return e;
 }
 export const opts = (m, lang) => Object.keys(m).map((k) => [k, m[k][lang === 'am' ? 1 : 0]]);

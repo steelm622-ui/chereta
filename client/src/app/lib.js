@@ -1,9 +1,10 @@
 import T from './strings.json';
 import extra from './strings-extra.js';
+import ent from './strings-entrance.js';
 import { day, dayTime } from '../shared/dates.js';
 
 // Merge the strings added for the simplified flows into the original tables.
-export const STR = { en: { ...T.en, ...extra.en }, am: { ...T.am, ...extra.am } };
+export const STR = { en: { ...T.en, ...extra.en, ...ent.en }, am: { ...T.am, ...extra.am, ...ent.am } };
 
 export const H = 3600000;
 export const DAY = 86400000;

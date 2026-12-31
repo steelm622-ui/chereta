@@ -17,7 +17,7 @@ module.exports = function warehouse(x) {
     const spec = cur ? JSON.parse(g.spec || '{}') : {};
     if (b.spec && typeof b.spec === 'object') for (const k of R.SPEC) if (b.spec[k] !== undefined) { const v = opt(String(b.spec[k]), 60); if (v) spec[k] = v; else delete spec[k]; }
     const o = {
-      title: pick('title', (v) => str(v, 3, 120, 'bad_title')), descr: b.desc === undefined && cur ? g.descr : opt(b.desc, 1000),
+      title: pick('title', (v) => str(v, 2, 120, 'bad_title')), descr: b.desc === undefined && cur ? g.descr : opt(b.desc, 1000),
       grp: pick('grp', (v) => (R.GROUPS[v] ? String(v) : fail(400, 'bad_group'))), src: pick('src', (v) => (SRCS.includes(v) ? v : fail(400, 'bad_input'))),
       decision_ref: b.ref === undefined && cur ? g.decision_ref : opt(b.ref, 60), owner_name: b.ownerName === undefined && cur ? g.owner_name : opt(b.ownerName, 80), owner_tin: b.ownerTin === undefined && cur ? g.owner_tin : opt(b.ownerTin, 10),
       qty: pick('qty', (v) => { const n = v === undefined || v === '' ? 1 : Number(v); if (!(n > 0 && n < 1e9)) fail(400, 'bad_qty'); return n; }), unit: pick('unit', (v) => opt(v, 20) || 'pcs'),

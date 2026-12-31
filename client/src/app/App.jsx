@@ -11,6 +11,7 @@ import Entry from './panels/Entry.jsx';
 import { Complaint } from './panels/Complaint.jsx';
 import { Info, Support } from './panels/Info.jsx';
 import Tour from './Tour.jsx';
+import Entrance from './Entrance.jsx';
 import { fmt, logoURL } from './lib.js';
 import Ink from '../shared/Ink.jsx';
 
@@ -166,6 +167,7 @@ export default function App() {
       <Sheet />
       <Overlays />
       {tour ? <Tour /> : null}
+      <Entrance />
     </>
   );
 }

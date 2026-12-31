@@ -1,6 +1,6 @@
 
 /* Chereta logo */
-.logochip{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:4px 10px;flex:none}
-.logochip img{display:block;height:56px;width:auto;max-width:170px;object-fit:contain}
+.logochip{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:50%;width:64px;height:64px;padding:0;flex:none;overflow:hidden;box-shadow:0 0 0 1px rgba(11,27,58,.08)}
+.logochip img{display:block;width:82%;height:auto;max-width:none;border-radius:0!important;object-fit:contain!important}
 .side .lbrand{flex-direction:column;align-items:flex-start;gap:8px}
 .side .lbrand small{margin:0}
